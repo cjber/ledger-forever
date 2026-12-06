@@ -44,6 +44,17 @@ notes go in `changes/<issue>.md`; only the release commit edits `CHANGELOG.md`
 - New host globals go in `.luacheckrc`, with real types in `types/` where upstream lacks them. Never add a LuaLS
   globals allowlist.
 
+## Core flows
+
+The flows players rely on, each walked by a scenario that must stay green (WFA-41). A change to
+how one behaves ships as a CurseForge beta first.
+
+- Type `/ledger` and see today's orders, your rank and your zone stamps in the book: `tests/sim/book_flow_scenario.lua`
+- See the same orders in the Ledger section of the objective tracker: `tests/sim/book_flow_scenario.lua`
+- Explore every area of a zone and it is stamped, raising your rank: `tests/sim/book_flow_scenario.lua`
+- Reach the next level and its order completes: `tests/sim/book_flow_scenario.lua`
+- A completed order or new rank shows a toast, and clicking it opens the book: `tests/sim/toast_scenario.lua`
+
 ## Standards
 
 - `wow-forever-addon`: https://github.com/cjber/forever-core/tree/main/.agents/skills/wow-forever-addon (the WFA-*
