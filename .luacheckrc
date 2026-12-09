@@ -16,7 +16,7 @@ read_globals = {
 	"C_AddOns", "C_Timer", "CreateFrame", "ForeverCore", "GetLocale", "InCombatLockdown", "Mixin", "UIErrorsFrame",
 	"UIParent", "UnitName", "C_Texture", "CreateAtlasMarkup", "geterrorhandler", "strtrim", "hooksecurefunc", "issecretvalue", "canaccessvalue",
 	"AlertFrame", "BottomManagedFrameContainer", "C_DateAndTime", "C_Map", "C_MapExplorationInfo", "C_QuestLog", "GRAY_FONT_COLOR", "GetMaxPlayerLevel",
-	"GetServerTime", "LibQuestieDB", "OBJECTIVE_TRACKER_COLOR", "Questie", "UISpecialFrames", "UnitClass", "UnitFactionGroup",
+	"GetLibQuestieDB", "GetServerTime", "OBJECTIVE_TRACKER_COLOR", "Questie", "UISpecialFrames", "UnitClass", "UnitFactionGroup",
 	"UnitGUID", "UnitLevel", "UnitRace", "bit", "debugprofilestop", "loadstring", "setfenv",
 }
 

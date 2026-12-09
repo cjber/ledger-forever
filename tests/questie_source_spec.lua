@@ -41,12 +41,22 @@ local function Run()
 	end
 end
 
--- A library whose zone tables can't be read: the read is absent.
-local function Setup(library)
-	timers, readyCallback = {}, nil
-	_G.LibQuestieDB = library
+-- A library whose zone tables can't be read: the read is absent. `how` is how QuestieDB is offered: "get" through
+-- GetLibQuestieDB (the default), "global" as a QuestieDB from before contract 6 has it.
+local asked
+local function Setup(library, how)
+	timers, readyCallback, asked = {}, nil, nil
+	_G.GetLibQuestieDB, _G.LibQuestieDB = nil, nil
+	if how == "global" then
+		_G.LibQuestieDB = library
+	else
+		_G.GetLibQuestieDB = function(contract, name)
+			asked = { contract, name }
+			return library
+		end
+	end
 	local ns = Env.namespace()
-	Env.load(ns, { "Logic/QuestieSource.lua" })
+	Env.load(ns, { "Logic/Client.lua", "Logic/QuestieSource.lua" })
 	local told = 0
 	ns.QuestieSource.onReady = function()
 		told = told + 1
@@ -80,9 +90,6 @@ local reads = 0
 local quests = { 10, 11, 12 }
 local zoneChunk = "return { [1] = 100 }"
 local library = {
-	RequireContract = function()
-		return true
-	end,
 	Quest = {
 		GetAllIds = function()
 			reads = reads + 1
@@ -112,4 +119,30 @@ readyCallback()
 Run()
 Run()
 check(source.State() == "ready" and told() == 1 and reads == 1, "read once, announced once")
+check(asked and asked[1] == 6 and asked[2] == "LedgerForever", "asks for contract 6 under the addon name")
+
+-- A QuestieDB without GetLibQuestieDB is read through its global; a refused contract (nil) reads as absent.
+-- Neither raises.
+local function Absent(how)
+	local offered = library
+	if how == "refused" then
+		offered, how = nil, "get"
+	end
+	local absent, absentTold = Setup(offered, how)
+	if how == "none" then
+		_G.GetLibQuestieDB, _G.LibQuestieDB = nil, nil
+	end
+	absent.Start()
+	readyCallback()
+	Run()
+	Run()
+	return absent.State(), absentTold()
+end
+local state, count = Absent("global")
+check(state == "ready" and count == 1, "a QuestieDB without GetLibQuestieDB is read through the global")
+state, count = Absent("refused")
+check(state == "absent" and count == 1, "a refused contract degrades to absent without error")
+state, count = Absent("none")
+check(state == "absent" and count == 1, "no QuestieDB at all degrades to absent without error")
+
 print(("questie_source_spec: %d checks"):format(checks))
