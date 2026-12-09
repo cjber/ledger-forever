@@ -9,6 +9,13 @@ Added/Fixed lists: what matters about a release is why the book now shows someth
 Each version's entry is also its release notes on GitHub, CurseForge and Wago. API changes other addons' authors need
 go under an optional `### For addon authors` subsection after a version's player bullets.
 
+## [0.1.14] - 2026-12-09
+
+### Changed
+
+- Ask QuestieDB for its current interface by name, so a QuestieDB update never breaks zone stories.
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
 ## [0.1.13] - 2026-12-05
 
 <!-- forever-core-sync -->
@@ -95,4 +102,3 @@ go under an optional `### For addon authors` subsection after a version's player
 ### Added
 
 - **Ledger Forever, first release.** One book for daily orders, a wax stamp for every zone whose story you finish and a cosmetic rank ladder fed by marks. `/ledger` opens it, and the orders also sit in the Forever column of the objective tracker. Toasts and the tracker section can each be turned off in settings. (cjber/forever-core#974)
-
