@@ -1,5 +1,5 @@
 ---@type string, LedgerForeverNamespace
-local _, ns = ...
+local addonName, ns = ...
 
 if ns.broken then
 	return
@@ -12,6 +12,24 @@ local Client = {}
 ns.Client = Client
 
 local MAX_LEVEL_FALLBACK = 60
+local QUESTIEDB_CONTRACT = 6
+
+local questieDB, questieAsked
+
+-- QuestieDB's public library, asked for once by contract. Nil when QuestieDB is missing or refuses the contract (it
+-- tells the player itself); a QuestieDB from before contract 6 only has the global.
+---@return table? library
+function Client.QuestieDB()
+	if not questieAsked then
+		questieAsked = true
+		if GetLibQuestieDB then
+			questieDB = GetLibQuestieDB(QUESTIEDB_CONTRACT, addonName)
+		else
+			questieDB = rawget(_G, "LibQuestieDB")
+		end
+	end
+	return questieDB
+end
 
 ---@return integer
 function Client.Now()
@@ -118,7 +136,8 @@ end
 ---@return number? nil for a race with no bit
 function Client.RaceBit()
 	local raceID = Client.RaceClass()
-	local masks = LibQuestieDB and LibQuestieDB.Enum and LibQuestieDB.Enum.raceMaskById
+	local db = Client.QuestieDB()
+	local masks = db and db.Enum and db.Enum.raceMaskById
 	if masks then
 		return raceID and masks[raceID] or nil
 	end

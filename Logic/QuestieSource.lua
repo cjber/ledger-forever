@@ -5,10 +5,10 @@ if ns.broken then
 	return
 end
 
--- QuestieDB, read in game through its public API (contract 2) for the Forever flavour. Nothing of it is copied into
+-- QuestieDB, read in game through its public API (contract 6) for the Forever flavour. Nothing of it is copied into
 -- this addon (WFA-28): the quest records live in memory for the session only. The catalogue is read a slice of a
 -- frame at a time, only while work remains, once Questie reports ready.
-local ADDON, CONTRACT = "QuestieDB", 2
+local ADDON = "QuestieDB"
 local SLICE_MS = 2
 -- Questie can load and never report ready, when its startup stops on an error. The read then goes ahead without it.
 local READY_WAIT = 60
@@ -54,12 +54,11 @@ end
 
 ---@return table? lib the loaded QuestieDB when it is the Forever build of this contract
 local function Library()
-	local db = LibQuestieDB
+	local db = ns.Client.QuestieDB()
 	if type(db) ~= "table" or C_AddOns.GetAddOnMetadata(ADDON, "X-Flavor") ~= "Forever" then
 		return nil
 	end
-	local ok, fits = pcall(db.RequireContract, CONTRACT)
-	if not (ok and fits and db.Quest and db.Quest.GetAllIds and db.Quest.GetAll and db.Support) then
+	if not (db.Quest and db.Quest.GetAllIds and db.Quest.GetAll and db.Support) then
 		return nil
 	end
 	return db
@@ -70,8 +69,8 @@ end
 ---@param db table
 ---@return (fun(area: integer): integer?)?
 local function Zones(db)
-	local source = db.Support.Get("ZoneDB")
-	local private = type(source) == "table" and source.private
+	local got, source = pcall(db.Support.Get, "ZoneDB")
+	local private = got and type(source) == "table" and source.private
 	if type(private) ~= "table" then
 		return nil
 	end

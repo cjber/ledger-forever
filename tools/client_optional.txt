@@ -1,0 +1,2 @@
+# Global functions an optional dependency defines: Name  OwningAddonFolder
+GetLibQuestieDB  QuestieDB
