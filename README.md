@@ -3,56 +3,62 @@
 <h1 align="center">Ledger Forever</h1>
 
 <p align="center">
-One progress book for WoW: Forever: daily orders, a stamp for every zone story you finish, and a cosmetic rank.<br>
+A progress book for WoW: Forever: three daily orders, a stamp for each zone you finish and a rank that grows as you play.<br>
 <a href="https://github.com/cjber/ledger-forever/actions/workflows/ci.yml"><img src="https://github.com/cjber/ledger-forever/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://github.com/cjber/ledger-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/ledger-forever" alt="Latest release"></a>
 <br><br><a href="https://github.com/sponsors/cjber"><img src="docs/github-sponsors-button.png" alt="Sponsor me on GitHub"></a> <a href="https://ko-fi.com/cjber"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
 </p>
 
-Ledger Forever is one progress book for WoW: Forever: daily orders drawn from what you are doing, a wax stamp for every zone whose story you finish, and a cosmetic rank ladder.
+Ledger Forever keeps one book of your progress. Each day it gives you three orders drawn from where you are and what you are doing, stamps a zone once you finish its story, and pays marks for both into a rank. The orders also sit in the objective tracker.
 
 ## Known limitations
 
-Rewards are cosmetic only, and nothing is sent to other players. Orders and stamps count only what you do while the addon is installed, plus the quests your character has already finished.
+- Rewards are cosmetic. Nothing is sent to other players.
+- Orders and stamps count what you do with the addon installed, plus quests your character finished before.
+- Story stamps need the QuestieDB addon, which lists each zone's quests. Questie alone is not enough. Without it the book says so, and a zone is stamped once you have explored all of it.
 
-- Which quests make up a zone's story comes from QuestieDB, so story stamps need the QuestieDB addon installed (Questie alone is not enough). Without it the book says so and zones with no story quests are stamped once you have explored them.
-- The streak and a profession order are not part of the book.
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png" width="640" alt="The Ledger book open beside the game world, with today's orders, the rank card and the zone stamps"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png" width="618" alt="The Ledger book: today's orders, the rank card and zone stamps"></p>
+Today's orders on the left, your rank and the stamps you have earned on the right.
 
-The book lists your orders, stamps and rank in one place.
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png" width="320" alt="The Ledger section above the quests in the objective tracker"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png" width="186" alt="The Ledger section in the Forever tracker column"></p>
+The same three orders in the objective tracker, above your quests.
 
-The three orders sit in the Forever column of the objective tracker.
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/toast.png" width="480" alt="An order-complete toast at the top of the screen"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/rank.png" width="354" alt="The rank ladder"></p>
-
-Marks from orders and stamps fill the cosmetic rank ladder.
+A finished order or a new rank shows a toast. Click it to open the book.
 
 ## Features
 
-- **Daily orders.** Three short orders a day drawn from the level, zone and work you are already doing.
-- **Zone stamps.** A wax stamp for every zone whose story quests you have finished.
-- **Rank ladder.** Marks from orders and stamps raise a cosmetic rank.
-- **Tracker section.** Your orders in the shared Forever column of the objective tracker.
+- **Daily orders.** Three orders a day: finish story quests in a nearby zone, discover areas in another, and reach your next level. They change at the daily reset.
+- **Zone stamps.** A zone is stamped when you finish its story quests. A zone with no story is stamped once you have explored every area.
+- **Next zone.** The stamps page names the next zone that suits your level.
+- **Rank.** Marks raise a rank in six tiers, from Wanderer to Cartographer, each with three steps.
+- **Tracker section.** Your orders in the objective tracker, with progress that updates as you play. Turn it off in settings.
+- **Toasts.** A finished order or a new rank shows a toast that opens the book.
 
+## How marks work
+
+A finished order pays 3 marks, a zone stamp 10 and each new level 1. Each one pays once, so a reload or a repeat never counts twice. The rank card shows how many marks the next step needs.
 
 ## Install
 
-Install it from CurseForge once it is published, or download the zip from [Releases](https://github.com/cjber/ledger-forever/releases). To install the zip by hand, extract the `LedgerForever` folder into `World of Warcraft/_forever_/Interface/AddOns/`. It carries its own copy of ForeverCore, so nothing else is needed.
+Download the zip from [Releases](https://github.com/cjber/ledger-forever/releases) and extract the `LedgerForever` folder into `World of Warcraft/_forever_/Interface/AddOns/`. It carries its own copy of ForeverCore, so nothing else is needed. Install QuestieDB as well for story stamps.
 
 ## Usage
 
-Type `/ledger` or click the addon's icon in the addon compartment to open the book. Every option lives under the Forever addons page in the game's settings.
+Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Forever addons > Ledger Forever.
 
 - `/ledger` opens the book.
 - `/ledger report` shows a report to copy into a bug report.
-- `/ledger issue` shows a filled-in GitHub issue link to report a bug or request a feature.
+- `/ledger issue` shows a filled-in GitHub issue link for a bug or a feature request.
 
-For a bug report, paste `/ledger report`.
+Translated into German, Spanish, French, Korean, Brazilian Portuguese, Russian and Chinese by machine. Corrections are welcome as a pull request or through the [translation form](https://github.com/cjber/ledger-forever/issues/new?template=translation.yml).
 
-Translated into German, Spanish, French, Korean, Brazilian Portuguese, Russian and Chinese by machine. Corrections are welcome as a pull request or through the [translation form](https://github.com/cjber/ledger-forever/issues/new?template=translation.yml), and [Locales](https://github.com/cjber/ledger-forever/tree/main/Locales) has the template.
+## Works alongside
+
+Questie's quest tracker and the other Forever tracker sections stack with the Ledger section in the same column.
 
 <!-- forever-family:start -->
 
@@ -85,17 +91,13 @@ python3 tools/gate.py          # the fast local gate; set FOREVER_CORE to a fore
 tools/typecheck.sh             # LuaLS and the multi-value lint; CI runs it in full
 ```
 
-Install LuaLS, Python 3.12+ and Git before running `tools/typecheck.sh`. The first run fetches the pinned WoW API annotations into ignored `.types/`.
-
-**Releasing:** run `python3 tools/changelog.py release X.Y.Z` to gather the `changes/*.md` notes into `## [X.Y.Z] - YYYY-MM-DD`, then `git tag -s vX.Y.Z && git push --tags`, or run the Release workflow.
+**Releasing:** run `python3 tools/changelog.py release X.Y.Z` to gather the `changes/*.md` notes into the changelog, then `git tag -s vX.Y.Z && git push --tags`.
 
 **Contributing:** read [CONTRIBUTING.md](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) and this repository's [AGENTS.md](AGENTS.md). Report security problems privately, as [SECURITY.md](https://github.com/cjber/.github/blob/main/SECURITY.md) says.
 
-## Support
-
-The addon is free and stays GPL-3.0. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
-
 ## Credits
+
+Zone areas and factions are generated from the Forever client's own tables, read through [wago.tools](https://wago.tools), and zone levels from the original game's published ranges where the client has none. Story quests come from [QuestieDB](https://github.com/Questie/QuestieDB), read in game and never copied.
 
 <!-- forever-credits:start -->
 
@@ -107,6 +109,6 @@ Thanks to everyone who reports a bug or asks for a feature.
 
 GPL-3.0-or-later. Every input, its pin and licence, and what ships: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Made by Cillian Berragan · [cillian.dev](https://cillian.dev) · [GitHub](https://github.com/cjber) · [Twitter](https://twitter.com/cjberragan)
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev) · [GitHub](https://github.com/cjber)
 
 Built with AI assistance.
