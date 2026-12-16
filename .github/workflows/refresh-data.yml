@@ -1,0 +1,147 @@
+name: Refresh game data
+
+# Opens a PR with regenerated data when wago.tools lists a newer Forever build.
+# The Lua checks run here first; GitHub holds the CI of a PR that GITHUB_TOKEN opened, so the ci job approves it.
+# Daily: beta builds have shipped several times a week.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      branch: ${{ steps.pr.outputs.pull-request-branch }}
+      operation: ${{ steps.pr.outputs.pull-request-operation }}
+      sha: ${{ steps.pr.outputs.pull-request-head-sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Pinned inputs CI already downloaded, such as frozen dumps; each file is keyed by its pin.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tools/.cache
+          key: regeneration-${{ runner.os }}-${{ hashFiles('tools/gen_*.py') }}
+          restore-keys: regeneration-${{ runner.os }}-
+      - name: Pin the newest Forever build
+        id: build
+        run: |
+          build=$(python3 tools/latest_build.py)
+          echo "version=$build" >> "$GITHUB_OUTPUT"
+          if grep -q "^BUILD = \"$build\"" tools/gen_zonelevels.py; then
+            echo "already on $build"
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "new=true" >> "$GITHUB_OUTPUT"
+          sed -i -E "s/^BUILD = \".*\"/BUILD = \"$build\"/" tools/gen_zonelevels.py tools/gen_areas.py tools/gen_territory.py
+          sed -i -E "s/^CLIENT_BUILD = \".*\"/CLIENT_BUILD = \"$build\"/" tools/gen_corpus.py
+      - if: steps.build.outputs.new == 'true'
+        run: python3 tools/gen_zonelevels.py && python3 tools/gen_areas.py && python3 tools/gen_territory.py
+      - if: steps.build.outputs.new == 'true'
+        run: python3 tools/check_generated.py --offline
+      # Every Lua tool version lives in this checkout's tools/toolchain.json; the action installs and verifies the pins.
+      - name: Install LuaJIT, luacheck and StyLua
+        if: steps.build.outputs.new == 'true'
+        uses: cjber/forever-core/.github/actions/toolchain@3776350a0b7bd71448ac7a8db8bf58d60303b4d3 # main
+        with:
+          tools: lua stylua
+      - if: steps.build.outputs.new == 'true'
+        name: Read the ForeverCore ref
+        id: forever-core
+        run: echo "ref=$(cat tools/forever-core.txt)" >> "$GITHUB_OUTPUT"
+      - if: steps.build.outputs.new == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cjber/forever-core
+          ref: ${{ steps.forever-core.outputs.ref }}
+          path: forever-core
+          persist-credentials: false
+      - if: steps.build.outputs.new == 'true'
+        env:
+          FOREVER_CORE: forever-core
+        run: |
+          luacheck .
+          python3 -m tools.forever_tools.specs
+      - if: steps.build.outputs.new == 'true'
+        run: stylua --check .
+      - if: steps.build.outputs.new == 'true'
+        id: pr
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: data/forever-${{ steps.build.outputs.version }}
+          title: "data: game data for Forever ${{ steps.build.outputs.version }}"
+          commit-message: "data: game data for Forever ${{ steps.build.outputs.version }}"
+          sign-commits: true
+          body: |
+            Regenerated `Data/ZoneLevels.lua` (zone level ranges), `Data/Areas.lua` (each zone's explorable areas) and `Data/Territory.lua` (zone factions) for Forever build ${{ steps.build.outputs.version }}, and moved the test corpus pin in `tools/gen_corpus.py`. Each file's header names its sources.
+
+            Before merging, read the diffs for zones or areas that dropped out or changed level range.
+
+            The workflow that opened this PR also approved its CI, so the required checks run without a maintainer's approval.
+
+  # GitHub holds every pull_request run on a PR that GITHUB_TOKEN opened until someone with write access approves
+  # it: the held run has no jobs and no log, and it ends as a failure when the PR closes. Approve the PR commit's held
+  # runs (CI and Speedpatrol) so its required checks run on their own. GitHub creates them a few seconds after the push.
+  ci:
+    needs: refresh
+    if: needs.refresh.outputs.operation == 'created' || needs.refresh.outputs.operation == 'updated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    steps:
+      - name: Approve the PR's held workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.refresh.outputs.sha }}
+        run: |
+          for _ in $(seq 30); do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?event=pull_request&head_sha=$SHA" \
+              --jq '.workflow_runs[] | "\(.id) \(.conclusion)"')
+            held=$(printf '%s\n' "$runs" | awk '$2 == "action_required" { print $1 }')
+            for id in $held; do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" > /dev/null
+              echo "Approved run $id"
+            done
+            if [ -n "$runs" ] && [ -z "$held" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The pull_request runs for $SHA were not created or not approved"
+          exit 1
+
+  # A refresh that fails unseen is how the data falls behind the client: one open issue says so.
+  report:
+    needs: [refresh, ci]
+    # The first attempt stays quiet: retry-refresh.yml re-runs it, and only a failed re-run is reported.
+    if: failure() && github.run_attempt > 1 && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Data refresh failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="The data refresh failed: $RUN_URL
+
+          A generator rejects client data it cannot place, so read the error in that run, correct the generator from the new client rows, and close this issue once a run passes."
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" \
+            --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
