@@ -8,7 +8,7 @@ description: "Prepare, publish and verify a complete Ledger Forever release. Use
 Run from the repository root. Read `AGENTS.md`, then the suite skills in `cjber/forever-core`
 (`.agents/skills/wow-forever-addon` and `.agents/skills/wow-addon-publish`).
 Also read the `copywriting` skill for README, store, release-note and UI copy, and
-`wow-mock-screenshots` for images. These supply the shared standards and store procedures;
+the `wow in-game` agent (an `INGAME` request) for gallery captures from the game client. These supply the shared standards and store procedures;
 this checklist supplies the release completion criteria. Use the user's existing
 authorization. A preparation-only request ends before tags or uploads.
 

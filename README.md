@@ -58,7 +58,7 @@ Translated into German, Spanish, French, Korean, Brazilian Portuguese, Russian a
 
 ## Works alongside
 
-Questie's quest tracker and the other Forever tracker sections stack with the Ledger section in the same column.
+Story stamps read QuestieDB, the quest data Questie installs alongside it, when it is there. The Ledger section takes its own place in the objective tracker beside the other Forever addons' sections.
 
 <!-- forever-family:start -->
 
