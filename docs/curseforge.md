@@ -1,9 +1,5 @@
 Ledger Forever is one progress book for WoW: Forever: daily orders drawn from what you are doing, a wax stamp for every zone whose story you finish, and a cosmetic rank ladder.
 
-Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
-
-[![Join me on Discord](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
-
 **Known limitations**
 
 Rewards are cosmetic only, and nothing is sent to other players. Orders and stamps count only what you do while the addon is installed, plus the quests your character has already finished.
@@ -66,6 +62,10 @@ Bug reports, feature requests and pull requests are welcome on each addon's GitH
 For help, ideas and each day's release notes, join [cjber's Workshop on Discord](https://discord.gg/FpHugGxRJY).
 
 <!-- forever-family:end -->
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
 
 Source code and issues: [github.com/cjber/ledger-forever](https://github.com/cjber/ledger-forever). Licence: GPL-3.0-or-later.
 
