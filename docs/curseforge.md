@@ -2,19 +2,19 @@ Ledger Forever keeps one book of your progress in WoW: Forever. Each day it give
 
 Story stamps read QuestieDB, if you have it installed, to know which quests make up each zone's story. Without it a zone is stamped once you have explored all of it.
 
-![The Ledger book open beside the game world, with today's orders, the rank card and the zone stamps](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png)
+![A generated preview of the Ledger book: today's orders, the rank card and the zone stamps](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book-day.png)
 
 Today's orders on the left, your rank and the stamps you have earned on the right.
 
 ![The Ledger section in the objective tracker with today's three orders](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png)
 
-The same three orders in the objective tracker.
+Captured in game: the same three orders in the objective tracker.
 
 ![The Ledger Forever settings page with Show toasts, Track orders and Attach to quest tracker](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/settings.png)
 
-Turn toasts and the tracker section on or off in the game's AddOns options.
+Captured in game: turn toasts and the tracker section on or off in the game's AddOns options.
 
-These images are captures from the game client.
+These images are generated previews of the Ledger UI.
 
 ## Features
 

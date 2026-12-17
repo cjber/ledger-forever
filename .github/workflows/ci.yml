@@ -70,6 +70,8 @@ jobs:
       - run: python3 tools/forever_sim/fetch.py
       - run: luajit tools/forever_sim/run.lua
       - run: stylua --check .
+      # A screenshot older than the code it is drawn from (docs/screenshots/scenes/<image>.sha256).
+      - run: python3 tools/check_screenshots.py
 
   generated:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft

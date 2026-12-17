@@ -17,17 +17,17 @@ Ledger Forever keeps one book of your progress. Each day it gives you three orde
 - Orders and stamps count what you do with the addon installed, plus quests your character finished before.
 - Story stamps need the QuestieDB addon, which lists each zone's quests. Questie alone is not enough. Without it the book says so, and a zone is stamped once you have explored all of it.
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png" width="640" alt="The Ledger book open beside the game world, with today's orders, the rank card and the zone stamps"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book-day.png" width="640" alt="A generated preview of the Ledger book: today's orders, the rank card and the zone stamps"></p>
 
-Today's orders on the left, your rank and the stamps you have earned on the right.
+A generated preview: today's orders on the left, your rank and the stamps you have earned on the right.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png" width="320" alt="The Ledger section in the objective tracker with today's three orders"></p>
 
-The same three orders in the objective tracker.
+Captured in game: the same three orders in the objective tracker.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/settings.png" width="480" alt="The Ledger Forever settings page with Show toasts, Track orders and Attach to quest tracker"></p>
 
-Turn toasts and the tracker section on or off in the game's AddOns options.
+Captured in game: turn toasts and the tracker section on or off in the game's AddOns options.
 
 ## Features
 
