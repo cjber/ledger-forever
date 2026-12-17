@@ -26,12 +26,26 @@
   <rect x="6" y="6" width="244" height="244" rx="28" fill="url(#gold)"/>
   <rect x="16" y="16" width="224" height="224" rx="20" fill="url(#bg)"/>
 
-  <!-- Emblem: an open ledger with a wax seal. -->
-  <path d="M128 66 C100 50 64 50 38 60 L38 188 C64 178 100 178 128 196 C156 178 192 178 218 188 L218 60 C192 50 156 50 128 66 Z" fill="#000" opacity="0.45" transform="translate(4 5)"/>
-  <path d="M128 66 C100 50 64 50 38 60 L38 188 C64 178 100 178 128 196 C156 178 192 178 218 188 L218 60 C192 50 156 50 128 66 Z" fill="url(#emblem)" stroke="#5a360c" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M128 66 L128 196" fill="none" stroke="#5a360c" stroke-width="5" stroke-linecap="round"/>
-  <path d="M56 86 C76 82 98 84 114 92 M56 110 C76 106 98 108 114 116 M142 92 C158 84 180 82 200 86 M142 116 C158 108 180 106 200 110" fill="none" stroke="#5a360c" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
-  <circle cx="160" cy="154" r="22" fill="#9c2f1f" stroke="#5a360c" stroke-width="5"/>
-  <path d="M160 142 L164 151 L174 152 L166 158 L169 168 L160 162 L151 168 L154 158 L146 152 L156 151 Z" fill="#fbe7a1" stroke="#5a360c" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M44 66 C68 58 100 60 122 72 V110 C100 100 68 100 44 106 Z" fill="url(#shine)"/>
+  <!-- Emblem: a bound ledger, closed, with a red wax seal on its ribbon. -->
+  <g transform="translate(4 5)" opacity="0.45" fill="#000">
+    <path d="M60 40 H192 C198 40 202 44 202 50 V198 C202 204 198 208 192 208 H60 C52 208 46 202 46 194 V54 C46 46 52 40 60 40 Z"/>
+    <path d="M160 196 L150 236 L164 228 L172 240 L176 200 Z M184 200 L192 236 L178 230 Z"/>
+    <path d="M172.0 146.0 L179.8 151.0 L189.0 150.6 L193.2 158.8 L201.4 163.0 L201.0 172.2 L206.0 180.0 L201.0 187.8 L201.4 197.0 L193.2 201.2 L189.0 209.4 L179.8 209.0 L172.0 214.0 L164.2 209.0 L155.0 209.4 L150.8 201.2 L142.6 197.0 L143.0 187.8 L138.0 180.0 L143.0 172.2 L142.6 163.0 L150.8 158.8 L155.0 150.6 L164.2 151.0 Z"/>
+  </g>
+  <path d="M190 48 H206 V200 H190 Z" fill="#f4e4bc" stroke="#5a360c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M195 58 V192 M200 58 V192" stroke="#b39566" stroke-width="2"/>
+  <path d="M60 40 H192 C198 40 202 44 202 50 V198 C202 204 198 208 192 208 H60 C52 208 46 202 46 194 V54 C46 46 52 40 60 40 Z" fill="url(#emblem)" stroke="#5a360c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M46 54 C46 46 52 40 60 40 H78 V208 H60 C52 208 46 202 46 194 Z" fill="#b3741c" stroke="#5a360c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48 74 H76 M48 124 H76 M48 174 H76" stroke="#5a360c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 74 H76 M48 124 H76 M48 174 H76" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M94 56 H186 V128 H94 Z" fill="none" stroke="#5a360c" stroke-width="4" stroke-linejoin="round" opacity="0.75"/>
+  <path d="M140 70 L162 92 L140 114 L118 92 Z" fill="#fbe7a1" stroke="#5a360c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M140 82 L150 92 L140 102 L130 92 Z" fill="#5a360c" opacity="0.8"/>
+  <path d="M164 190 L154 232 L168 222 L176 236 L180 194 Z" fill="#7d1f14" stroke="#3a0e08" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M182 194 L194 232 L180 226 L176 196 Z" fill="#9c2f1f" stroke="#3a0e08" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M172.0 146.0 L179.8 151.0 L189.0 150.6 L193.2 158.8 L201.4 163.0 L201.0 172.2 L206.0 180.0 L201.0 187.8 L201.4 197.0 L193.2 201.2 L189.0 209.4 L179.8 209.0 L172.0 214.0 L164.2 209.0 L155.0 209.4 L150.8 201.2 L142.6 197.0 L143.0 187.8 L138.0 180.0 L143.0 172.2 L142.6 163.0 L150.8 158.8 L155.0 150.6 L164.2 151.0 Z" fill="#a83224" stroke="#3a0e08" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="172" cy="180" r="20" fill="none" stroke="#6e1a10" stroke-width="4"/>
+  <path d="M172 169 L175 177 L183 180 L175 183 L172 191 L169 183 L161 180 L169 177 Z" fill="#6e1a10"/>
+  <path d="M152 166 C160 154 176 152 186 158" fill="none" stroke="#f08a6e" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M82 46 H186 V110 C150 100 116 104 82 116 Z" fill="url(#shine)"/>
 </svg>

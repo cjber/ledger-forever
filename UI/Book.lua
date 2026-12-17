@@ -223,10 +223,14 @@ local function PaintCard(char)
 end
 
 local function PaintStamps()
-	local rows = ns.Ledger.StampRows()
-	stampOffset = math.max(0, math.min(stampOffset, #rows - STAMP_VISIBLE))
+	local rows, total = ns.Ledger.StampRows(stampOffset + 1, STAMP_VISIBLE)
+	local clamped = math.max(0, math.min(stampOffset, total - STAMP_VISIBLE))
+	if clamped ~= stampOffset then
+		stampOffset = clamped
+		rows = ns.Ledger.StampRows(stampOffset + 1, STAMP_VISIBLE)
+	end
 	for index, row in ipairs(parts.stamps) do
-		local data = rows[stampOffset + index]
+		local data = rows[index]
 		row:SetShown(data ~= nil)
 		if data then
 			row.name:SetFontObject(data.stamped and "GameFontNormal" or "GameFontHighlight")

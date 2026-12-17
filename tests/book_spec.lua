@@ -91,12 +91,17 @@ ns.Ledger = {
 	OrdersDone = function()
 		return 4
 	end,
-	StampRows = function()
-		return {
+	StampRows = function(first, count)
+		local all = {
 			{ name = "Durotar", stamped = true, source = "story" },
 			{ name = "Mulgore", stamped = false, source = "story", proven = true, done = 11, required = 17 },
 			{ name = "Barrens", stamped = false, source = "areas", done = 1, required = 4 },
 		}
+		local rows = {}
+		for index = first, math.min(#all, first + count - 1) do
+			rows[#rows + 1] = all[index]
+		end
+		return rows, #all
 	end,
 	Catalogue = function()
 		return catalogue

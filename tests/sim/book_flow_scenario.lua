@@ -75,6 +75,9 @@ for _, gamepad in ipairs({ false, true }) do
 			-- A character logging in on a new day gets the day's orders.
 			sim:event("PLAYER_ENTERING_WORLD", false, false)
 			sim:advance(1)
+			-- The tracker draws the orders from login alone, before anything opens the book.
+			local tracker = assert(G.LedgerForeverObjectiveTracker, "the Ledger section of the tracker")
+			assert(drawn(tracker, "Reach the next level"), "the tracker shows today's orders after login")
 			sim:slash("/ledger")
 			sim:advance(1)
 			assert(ns.Book.IsShown(), "/ledger opens the book")
@@ -83,9 +86,6 @@ for _, gamepad in ipairs({ false, true }) do
 			assert(drawn(frame, "Reach the next level"), "one order is to reach the next level")
 			assert(drawn(frame, "Level 11"), "and names the level")
 			assert(drawn(frame, "Wanderer I"), "a new character is the first rank")
-
-			local tracker = assert(G.LedgerForeverObjectiveTracker, "the Ledger section of the tracker")
-			assert(drawn(tracker, "Reach the next level"), "the tracker shows the same orders")
 
 			-- Exploring every area of a zone stamps it: its marks raise the rank.
 			for key in pairs(areas.keys) do

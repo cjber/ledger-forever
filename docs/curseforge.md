@@ -1,44 +1,43 @@
-Ledger Forever is one progress book for WoW: Forever: daily orders drawn from what you are doing, a wax stamp for every zone whose story you finish, and a cosmetic rank ladder.
+Ledger Forever keeps one book of your progress in WoW: Forever. Each day it gives you three orders drawn from where you are and what you are doing, stamps a zone once you finish its story, and pays marks for both into a rank. The orders also sit in the objective tracker.
 
-**Known limitations**
+Story stamps read QuestieDB, if you have it installed, to know which quests make up each zone's story. Without it a zone is stamped once you have explored all of it.
 
-Rewards are cosmetic only, and nothing is sent to other players. Orders and stamps count only what you do while the addon is installed, plus the quests your character has already finished.
+![The Ledger book open beside the game world, with today's orders, the rank card and the zone stamps](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png)
 
-- Which quests make up a zone's story comes from QuestieDB, so story stamps need the QuestieDB addon installed (Questie alone is not enough). Without it the book says so and zones with no story quests are stamped once you have explored them.
-- The streak and a profession order are not part of the book.
+Today's orders on the left, your rank and the stamps you have earned on the right.
 
-![The Ledger book: today's orders, the rank card and zone stamps](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/book.png)
+![The Ledger section in the objective tracker with today's three orders](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png)
 
-The book lists your orders, stamps and rank in one place.
+The same three orders in the objective tracker.
 
-![The Ledger section in the Forever tracker column](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png)
+![The Ledger Forever settings page with Show toasts, Track orders and Attach to quest tracker](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/settings.png)
 
-The three orders sit in the Forever column of the objective tracker.
+Turn toasts and the tracker section on or off in the game's AddOns options.
 
-![The rank ladder](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/rank.png)
-
-Marks from orders and stamps fill the cosmetic rank ladder.
-
-These images are generated previews of the Ledger UI.
+These images are captures from the game client.
 
 ## Features
 
-- **Daily orders.** Three short orders a day drawn from the level, zone and work you are already doing.
-- **Zone stamps.** A wax stamp for every zone whose story quests you have finished.
-- **Rank ladder.** Marks from orders and stamps raise a cosmetic rank.
-- **Tracker section.** Your orders in the shared Forever column of the objective tracker.
+- **Daily orders.** Three orders a day: finish story quests in a nearby zone, discover areas in another, and reach your next level. They change at the daily reset.
+- **Zone stamps.** A zone is stamped when you finish its story quests. A zone with no story is stamped once you have explored every area.
+- **Next zone.** The stamps page names the next zone that suits your level.
+- **Rank.** Marks raise a rank in six tiers, from Wanderer to Cartographer, each with three steps.
+- **Tracker section.** Your orders in the objective tracker, with progress that updates as you play. Turn it off in settings.
+- **Toasts.** A finished order or a new rank shows a toast that opens the book.
+
+Rewards are cosmetic and nothing is sent to other players. Orders and stamps count what you do with the addon installed, plus quests your character finished before.
+
+## How marks work
+
+A finished order pays 3 marks, a zone stamp 10 and each new level 1. Each one pays once, so a reload or a repeat never counts twice.
 
 ## Usage
 
-Type `/ledger` or click the addon's icon in the addon compartment to open the book. Every option lives under the Forever addons page in the game's settings.
-
-- `/ledger` opens the book.
-- `/ledger report` shows a report to copy into a bug report.
-- `/ledger issue` shows a filled-in GitHub issue link to report a bug or request a feature.
+Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Forever addons > Ledger Forever.
 
 For a bug report, paste `/ledger report`.
 
-Translated into German, Spanish, French, Korean, Brazilian Portuguese, Russian and Chinese by machine. Corrections are welcome as a pull request or through the [translation form](https://github.com/cjber/ledger-forever/issues/new?template=translation.yml), and [Locales](https://github.com/cjber/ledger-forever/tree/main/Locales) has the template.
+Translated into German, French, Spanish, Brazilian Portuguese, Russian, Korean and Chinese (machine translated; corrections welcome through the [translation form](https://github.com/cjber/ledger-forever/issues/new?template=translation.yml)).
 
 <!-- forever-family:start -->
 
@@ -62,6 +61,12 @@ Bug reports, feature requests and pull requests are welcome on each addon's GitH
 For help, ideas and each day's release notes, join [cjber's Workshop on Discord](https://discord.gg/FpHugGxRJY).
 
 <!-- forever-family:end -->
+
+<!-- forever-credits:start -->
+
+Thanks to everyone who reports a bug or asks for a feature.
+
+<!-- forever-credits:end -->
 
 Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
 

@@ -85,7 +85,7 @@ do
 	ns.Ledger.Refresh()
 	check(char.marks == marks and marks >= ns.Marks.Value.stamp, "marks never repeat")
 	check(Count(events, "stamp") == 1, "a stamp is announced once")
-	local rows = ns.Ledger.StampRows()
+	local rows = ns.Ledger.StampRows(1, 5)
 	check(rows[1].zone == 100 and rows[1].stamped and rows[1].source == "areas", "stamped zones list first")
 	check(ns.Ledger.Catalogue() == "absent", "the book can say what to install")
 end
@@ -97,7 +97,7 @@ do
 	state.explored[100] = { ["1:1:1:1"] = true, ["2:2:2:2"] = true }
 	ns.Ledger.Refresh()
 	check(not ns.Ledger.Char().stamps[100], "all areas explored do not stamp a zone whose story is unfinished")
-	local rows = ns.Ledger.StampRows()
+	local rows = ns.Ledger.StampRows(1, 5)
 	check(rows[1].done == 2 and rows[1].required == 3 and rows[1].proven, "story progress is shown as proven")
 	ns.Ledger.QuestDone(3)
 	ns.Ledger.Refresh()
@@ -190,10 +190,38 @@ do
 	ns.Ledger.Refresh()
 	state.completed = { [1] = true, [2] = true }
 	ns.Ledger.Refresh()
-	check(ns.Ledger.StampRows()[1].done == 3, "history that answers late is counted with the quest turned in meanwhile")
+	check(
+		ns.Ledger.StampRows(1, 5)[1].done == 3,
+		"history that answers late is counted with the quest turned in meanwhile"
+	)
 	state.completed = {}
 	ns.Ledger.Refresh()
-	check(ns.Ledger.StampRows()[1].done == 3, "once read, the history is not read again")
+	check(ns.Ledger.StampRows(1, 5)[1].done == 3, "once read, the history is not read again")
+end
+
+-- Opening the book reads the explored areas and names of only the visible rows.
+do
+	local ns = Build({ catalogue = "pending" })
+	ns.Areas = {}
+	for id = 100, 139 do
+		ns.Areas[id] = { [id .. ":1:1:1"] = true }
+	end
+	local exploredKeys, mapName = ns.Client.ExploredKeys, ns.Client.MapName
+	local exploredCalls, nameCalls = 0, 0
+	ns.Client.ExploredKeys = function(id)
+		exploredCalls = exploredCalls + 1
+		return exploredKeys(id)
+	end
+	ns.Client.MapName = function(id)
+		nameCalls = nameCalls + 1
+		return mapName(id)
+	end
+	ns.Ledger.Load()
+	ns.Ledger.Refresh()
+	exploredCalls, nameCalls = 0, 0
+	local rows, total = ns.Ledger.StampRows(1, 5)
+	check(total == 40 and #rows == 5, "the window is five listed zones of forty")
+	check(exploredCalls <= 5 and nameCalls <= 5, "opening the book reads the explored areas of the visible rows only")
 end
 
 -- While the catalogue is read a story order keeps the progress it had.
