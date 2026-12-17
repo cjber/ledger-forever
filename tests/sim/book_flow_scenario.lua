@@ -87,7 +87,6 @@ for _, gamepad in ipairs({ false, true }) do
 			assert(drawn(frame, "Level 11"), "and names the level")
 			assert(drawn(frame, "Wanderer I"), "a new character is the first rank")
 
-
 			-- Exploring every area of a zone stamps it: its marks raise the rank.
 			for key in pairs(areas.keys) do
 				explored[key] = true

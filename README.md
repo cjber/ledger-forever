@@ -21,13 +21,10 @@ Ledger Forever keeps one book of your progress. Each day it gives you three orde
 
 Today's orders on the left, your rank and the stamps you have earned on the right.
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png" width="320" alt="The Ledger section above the quests in the objective tracker"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png" width="320" alt="The Ledger section in the objective tracker with today's three orders"></p>
 
-The same three orders in the objective tracker, above your quests.
+The same three orders in the objective tracker.
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/toast.png" width="480" alt="An order-complete toast at the top of the screen"></p>
-
-A finished order or a new rank shows a toast. Click it to open the book.
 
 ## Features
 

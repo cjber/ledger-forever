@@ -6,13 +6,10 @@ Story stamps read QuestieDB, if you have it installed, to know which quests make
 
 Today's orders on the left, your rank and the stamps you have earned on the right.
 
-![The Ledger section above the quests in the objective tracker](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png)
+![The Ledger section in the objective tracker with today's three orders](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/tracker.png)
 
-The same three orders in the objective tracker, above your quests.
+The same three orders in the objective tracker.
 
-![An order-complete toast at the top of the screen](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/toast.png)
-
-A finished order or a new rank shows a toast. Click it to open the book.
 
 These images are captures from the game client.
 
