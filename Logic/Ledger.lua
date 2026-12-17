@@ -276,32 +276,27 @@ function Ledger.ResetText()
 	return L["New orders in %s"]:format(ns.Style.Duration(math.max(0, resetAt - ns.Client.Now())))
 end
 
--- Stamps for the book: every zone with a story or an area list, stamped first, in zone order.
+-- Stamps for the book: every zone with a story or an area list, stamped first, in zone order. Only the requested
+-- window reads names and explored areas.
+---@param first integer
+---@param count integer
 ---@return table[] rows { zone, name, stamped, source, done, required, proven }
-function Ledger.StampRows()
+---@return integer total
+function Ledger.StampRows(first, count)
 	local rows = {}
 	if not char then
-		return rows
+		return rows, 0
 	end
+	local listed = {}
 	local seen = {}
 	local function Add(zone)
 		if seen[zone] then
 			return
 		end
 		seen[zone] = true
-		local story = zoneStory[zone]
 		local stamp = char.stamps[zone]
-		if stamp or story or next(ns.Zones.AreaKeys(zone)) then
-			local explored, total = Explored(zone)
-			rows[#rows + 1] = {
-				zone = zone,
-				name = Ledger.ZoneName(zone),
-				stamped = stamp ~= nil,
-				source = stamp and stamp.source or (story and "story" or "areas"),
-				done = story and story.done or explored,
-				required = story and story.required or total,
-				proven = story and story.proven or false,
-			}
+		if stamp or zoneStory[zone] or next(ns.Zones.AreaKeys(zone)) then
+			listed[#listed + 1] = { zone = zone, stamped = stamp ~= nil }
 		end
 	end
 	for zone in pairs(char.stamps) do
@@ -310,13 +305,32 @@ function Ledger.StampRows()
 	for _, zone in ipairs(ns.Zones.Ids()) do
 		Add(zone)
 	end
-	table.sort(rows, function(a, b)
+	table.sort(listed, function(a, b)
 		if a.stamped ~= b.stamped then
 			return a.stamped
 		end
 		return a.zone < b.zone
 	end)
-	return rows
+	local total = #listed
+	for index = math.max(1, first), math.min(total, first + count - 1) do
+		local zone = listed[index].zone
+		local stamp = char.stamps[zone]
+		local story = zoneStory[zone]
+		local explored, areas
+		if not stamp and not story then
+			explored, areas = Explored(zone)
+		end
+		rows[#rows + 1] = {
+			zone = zone,
+			name = Ledger.ZoneName(zone),
+			stamped = stamp ~= nil,
+			source = stamp and stamp.source or (story and "story" or "areas"),
+			done = story and story.done or explored,
+			required = story and story.required or areas,
+			proven = story and story.proven or false,
+		}
+	end
+	return rows, total
 end
 
 ---@return integer? zone

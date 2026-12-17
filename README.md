@@ -25,6 +25,10 @@ Today's orders on the left, your rank and the stamps you have earned on the righ
 
 The same three orders in the objective tracker.
 
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/settings.png" width="480" alt="The Ledger Forever settings page with Show toasts, Track orders and Attach to quest tracker"></p>
+
+Turn toasts and the tracker section on or off in the game's AddOns options.
+
 ## Features
 
 - **Daily orders.** Three orders a day: finish story quests in a nearby zone, discover areas in another, and reach your next level. They change at the daily reset.

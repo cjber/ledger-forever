@@ -10,6 +10,10 @@ Today's orders on the left, your rank and the stamps you have earned on the righ
 
 The same three orders in the objective tracker.
 
+![The Ledger Forever settings page with Show toasts, Track orders and Attach to quest tracker](https://raw.githubusercontent.com/cjber/ledger-forever/main/docs/screenshots/settings.png)
+
+Turn toasts and the tracker section on or off in the game's AddOns options.
+
 These images are captures from the game client.
 
 ## Features
