@@ -10,7 +10,6 @@ Today's orders on the left, your rank and the stamps you have earned on the righ
 
 The same three orders in the objective tracker.
 
-
 These images are captures from the game client.
 
 ## Features

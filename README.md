@@ -25,7 +25,6 @@ Today's orders on the left, your rank and the stamps you have earned on the righ
 
 The same three orders in the objective tracker.
 
-
 ## Features
 
 - **Daily orders.** Three orders a day: finish story quests in a nearby zone, discover areas in another, and reach your next level. They change at the daily reset.
