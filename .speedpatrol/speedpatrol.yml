@@ -23,8 +23,11 @@ benchmarks:
   - id: gate.specs
     kind: command
     critical: false
-    title: "The spec suite, as the gate runs it"
-    run: "for s in tests/*_spec.lua; do luajit \"$s\" >/dev/null || exit 1; done"
+    title: "The addon specs: every spec but locale_spec"
+    # locale_spec shells out to python tooling that walks the working tree (git ls-files --others), so its time follows
+    # the untracked files each side carries (forever-core, the base checkout) and not the addon's code: the head side
+    # read +40% on a PR that changed no Lua. The other specs time the addon's own logic.
+    run: "for s in tests/*_spec.lua; do [ \"$s\" = tests/locale_spec.lua ] || luajit \"$s\" >/dev/null || exit 1; done"
     profile: { enabled: false }
 agents:
   analyst: { use: claude, timeoutMinutes: 30 }
