@@ -9,6 +9,19 @@ Added/Fixed lists: what matters about a release is why the book now shows someth
 Each version's entry is also its release notes on GitHub, CurseForge and Wago. API changes other addons' authors need
 go under an optional `### For addon authors` subsection after a version's player bullets.
 
+## [1.0.0] - 2026-12-17
+
+<!-- discord-image: docs/screenshots/book.png -->
+
+### Changed
+
+- **A new icon: a bound ledger with a wax seal.** It is easier to pick out in the addon list and the addon compartment.
+
+### Fixed
+
+- **The Ledger section shows in the objective tracker when the column is short on room.** With a long quest list above it, the section no longer disappears while another addon's section keeps its place.
+- **Opening the book no longer stalls a frame.** It reads explored areas only for the zones on screen, not for every zone.
+
 ## [0.1.20] - 2026-12-16
 
 <!-- forever-core-sync -->
