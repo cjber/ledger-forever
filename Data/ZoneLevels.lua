@@ -2,7 +2,7 @@
 -- Level ranges by UiMap ID. Original zones use their published range:
 -- https://warcraft.wiki.gg/wiki/Zones_by_level_(original)
 -- New zones use the lowest and highest AreaTable.ExplorationLevel of their subzones.
--- Pinned client build: 1.60.1.70959. C_Map.GetMapLevels wins at runtime when it returns a range.
+-- Pinned client build: 1.60.1.71542. C_Map.GetMapLevels wins at runtime when it returns a range.
 -- Regenerate: python3 tools/gen_zonelevels.py
 local _, ns = ...
 ns.ZoneRanges = {
