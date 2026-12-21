@@ -46,8 +46,7 @@ notes go in `changes/<issue>.md`; only the release commit edits `CHANGELOG.md`
 
 ## Core flows
 
-The flows players rely on, each walked by a scenario that must stay green (WFA-41). A change to
-how one behaves ships as a CurseForge beta first.
+The flows players rely on; WFA-41 says how a change to one ships.
 
 - Type `/ledger` and see today's orders, your rank and your zone stamps in the book: `tests/sim/book_flow_scenario.lua`
 - See the same orders in the Ledger section of the objective tracker: `tests/sim/book_flow_scenario.lua`
