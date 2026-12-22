@@ -25,5 +25,6 @@ keys:
     owner: unknown
     locations:
       - github: WAGO_API_TOKEN
+    note: "No workflow reads this secret."
     expires: unknown
     limit: unknown
