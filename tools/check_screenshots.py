@@ -15,13 +15,24 @@ BOOK_SOURCES = [
     "Logic/Orders.lua",
     "Logic/NextZone.lua",
     "Logic/Zones.lua",
-    "Data/Areas.lua",
-    "Data/Territory.lua",
-    "Data/ZoneLevels.lua",
     "Locales/enUS.lua",
 ]
+BOOK_DATA = ["Data/Areas.lua", "Data/Territory.lua", "Data/ZoneLevels.lua"]
+
+
+def book() -> bytes:
+    """The book's sources, and the generated data without its comment lines: the header's build pin draws nothing."""
+    data = "".join(
+        line
+        for name in BOOK_DATA
+        for line in (ROOT / name).read_text(encoding="utf-8").splitlines(keepends=True)
+        if not line.startswith("--")
+    )
+    return files(ROOT, BOOK_SOURCES) + data.encode()
+
+
 SCENES = {
-    "book-day.png": lambda: files(ROOT, BOOK_SOURCES),
+    "book-day.png": book,
     # In-game captures: stale when the surface they show changes.
     "tracker.png": lambda: files(ROOT, ["UI/Tracker.lua"]),
     "settings.png": lambda: files(ROOT, ["UI/Settings.lua"]),

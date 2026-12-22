@@ -17,7 +17,7 @@ except ModuleNotFoundError:
     from forever_tools import wago
     from forever_tools.fsio import atomic_write
 
-BUILD = "1.60.1.70959"
+BUILD = "1.60.1.71542"
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "LedgerForever/1.0"
 CACHE = ROOT / "tools" / ".cache"

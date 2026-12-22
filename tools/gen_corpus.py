@@ -24,7 +24,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "tools" / ".cache"
 CORPUS = ROOT / "tests" / ".corpus"
-CLIENT_BUILD = "1.60.1.70959"
+CLIENT_BUILD = "1.60.1.71542"
 USER_AGENT = "LedgerForever/1.0"
 QUESTIEDB_TAG = "v1.1.0"
 QUESTIEDB_ASSET = "QuestieDB-1.1.0-Forever.zip"
