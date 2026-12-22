@@ -10,3 +10,21 @@ keys:
       - github: CF_API_KEY
     expires: unknown
     limit: unknown
+  - id: consumer-sync-token
+    service: github
+    group: ledger-forever
+    owner: unknown
+    locations:
+      - github: CONSUMER_SYNC_TOKEN
+    expires: unknown
+    limit: unknown
+    provisioned: false
+  - id: wago-api-token
+    service: wago
+    group: ledger-forever
+    owner: unknown
+    locations:
+      - github: WAGO_API_TOKEN
+    note: "No workflow reads this secret."
+    expires: unknown
+    limit: unknown
