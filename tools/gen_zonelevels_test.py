@@ -2,7 +2,7 @@
 
 import unittest
 
-from tools.gen_zonelevels import exploration_range, render
+from tools.gen_zonelevels import BUILD, exploration_range, render
 
 
 def area(area_id, level):
@@ -24,7 +24,7 @@ class ExplorationRangeTest(unittest.TestCase):
 
     def test_render_keeps_the_runtime_shape_and_pin(self):
         text = render([(1411, "Durotar", (1, 10), False)])
-        self.assertIn("Pinned client build: 1.60.1.70959", text)
+        self.assertIn(f"Pinned client build: {BUILD}", text)
         self.assertIn("ns.ZoneRanges = {\n\t[1411] = { 1, 10 }, -- Durotar\n", text)
 
 
