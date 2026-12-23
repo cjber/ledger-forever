@@ -48,7 +48,7 @@ Download the zip from [Releases](https://github.com/cjber/ledger-forever/release
 
 ## Usage
 
-Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Forever addons > Ledger Forever.
+Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Ledger Forever.
 
 - `/ledger` opens the book.
 - `/ledger report` shows a report to copy into a bug report.
