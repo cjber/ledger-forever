@@ -33,7 +33,7 @@ A finished order pays 3 marks, a zone stamp 10 and each new level 1. Each one pa
 
 ## Usage
 
-Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Forever addons > Ledger Forever.
+Type `/ledger` (or `/ledgerforever`), or click Ledger Forever in the addon compartment, to open the book. Its options are under Options > AddOns > Ledger Forever.
 
 For a bug report, paste `/ledger report`.
 
