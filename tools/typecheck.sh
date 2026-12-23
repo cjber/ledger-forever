@@ -44,6 +44,7 @@ python3 -m unittest discover -s tools -p '*_test.py'
 python3 tools/lint_art.py
 python3 tools/lint_secret.py
 python3 tools/lint_client_calls.py
+python3 tools/lint_wowlua.py
 # An empty producer list records reviewed exclusions and has no glyphs to check.
 has_font_producers=$(python3 - <<'PY'
 import json
