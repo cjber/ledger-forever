@@ -51,7 +51,7 @@ jobs:
       # Every Lua tool version lives in this checkout's tools/toolchain.json; the action installs and verifies the pins.
       - name: Install LuaJIT, luacheck and StyLua
         if: steps.build.outputs.new == 'true'
-        uses: cjber/forever-core/.github/actions/toolchain@ebc7dec455281d216e6eb9de346ec55f4acbae25 # main
+        uses: cjber/forever-core/.github/actions/toolchain@e73e1df8fe221920d96906e3a442262cb8dacb78 # main
         with:
           tools: lua stylua
       - if: steps.build.outputs.new == 'true'
