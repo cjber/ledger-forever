@@ -46,23 +46,26 @@ _G.ForeverCore = {
 	},
 }
 
-local ns = Env.namespace()
+local ns = Env.load(Env.namespace(), { "Core/State.lua" })
+local db = ns.State.Migrate(nil)
 local rows = {}
 local subscribers = {}
 ns.Ledger = {
 	OrderRows = function()
 		return rows
 	end,
-	DB = function() end,
+	DB = function()
+		return db
+	end,
 	Subscribe = function(fn)
 		subscribers[#subscribers + 1] = fn
 	end,
 }
-ns.State = {
-	Setting = function()
-		return true
+local bookRefreshes = 0
+ns.Book = {
+	Refresh = function()
+		bookRefreshes = bookRefreshes + 1
 	end,
-	SetSetting = function() end,
 }
 local deferred
 ns.OnFilesLoaded = function(fn)
@@ -109,6 +112,52 @@ blocks = ns.Tracker.Build()
 check(#blocks == 1 and #blocks[1].rows == 0, "all done collapses to one line")
 ns.Tracker.Refresh()
 check(created.dirty == 3, "collapsing lays out")
+created.dirtyFlag = false
+created.opts.show.set(false)
+check(#created.blocks == 0 and created:IsDirty(), "Hide removes even the heading and queues layout")
+check(not created.opts.show.get() and #ns.Tracker.Build() == 0, "orders stay hidden on rebuild")
+check(bookRefreshes == 1, "Hide refreshes the book's tracking button")
+created.dirtyFlag = false
+created.opts.show.set(true)
+check(#created.blocks == 1 and created:IsDirty(), "tracking again restores the heading and queues layout")
+
+-- Use ForeverCore's checkboxes and Defaults button with a plain panel in place of the game settings canvas.
+local core = dofile("tests/forever_core.lua").load({ "UI/SettingsPage.lua" }, {}, _G)
+_G.CreateFrame = function(kind)
+	local widget = Env.widget(kind)
+	widget.HookScript = widget.SetScript
+	function widget:SetChecked(value)
+		self.checked = value
+	end
+	return widget
+end
+_G.ForeverCore.SettingsPage = {
+	Register = function(_, build)
+		local panel = {}
+		build(panel, { AddHeader = function() end, AddCheck = core.SettingsPage.AddCheck })
+		return {}, panel
+	end,
+}
+ns.State.SetSetting(db, "toasts", false)
+ns.Tracker.SetShown(false)
+created.dirtyFlag = false
+Env.load(ns, { "UI/Settings.lua" })
+ns.Settings.Register()
+local defaults = ns.Settings.panel.foreverDefaultsButton
+check(defaults, "the Ledger settings page has a Defaults button")
+defaults.scripts.OnClick()
+check(ns.State.Setting(db, "toasts"), "Defaults restores toasts")
+check(created.opts.show.get(), "Defaults restores order tracking")
+check(#created.blocks == 1 and created:IsDirty(), "Defaults brings the tracker section back")
+
+local track = ns.Settings.panel.settingsRows[2].widget
+created.opts.show.set(false)
+if track.scripts.OnShow then
+	track.scripts.OnShow(track)
+end
+check(track.checked == false, "opening settings after Hide clears the Track orders checkbox")
+created.opts.show.set(true)
+
 rows = {}
 check(#ns.Tracker.Build() == 0, "no orders, no lines")
 
