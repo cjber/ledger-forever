@@ -121,6 +121,28 @@ created.dirtyFlag = false
 created.opts.show.set(true)
 check(#created.blocks == 1 and created:IsDirty(), "tracking again restores the heading and queues layout")
 
+-- Use ForeverCore's checkboxes and Defaults button with a plain panel in place of the game settings canvas.
+local core = dofile("tests/forever_core.lua").load({ "UI/SettingsPage.lua" }, {}, _G)
+_G.CreateFrame = Env.widget
+_G.ForeverCore.SettingsPage = {
+	Register = function(_, build)
+		local panel = {}
+		build(panel, { AddHeader = function() end, AddCheck = core.SettingsPage.AddCheck })
+		return {}, panel
+	end,
+}
+ns.State.SetSetting(db, "toasts", false)
+ns.Tracker.SetShown(false)
+created.dirtyFlag = false
+Env.load(ns, { "UI/Settings.lua" })
+ns.Settings.Register()
+local defaults = ns.Settings.panel.foreverDefaultsButton
+check(defaults, "the Ledger settings page has a Defaults button")
+defaults.scripts.OnClick()
+check(ns.State.Setting(db, "toasts"), "Defaults restores toasts")
+check(created.opts.show.get(), "Defaults restores order tracking")
+check(#created.blocks == 1 and created:IsDirty(), "Defaults brings the tracker section back")
+
 rows = {}
 check(#ns.Tracker.Build() == 0, "no orders, no lines")
 
