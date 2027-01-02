@@ -9,6 +9,21 @@ Added/Fixed lists: what matters about a release is why the book now shows someth
 Each version's entry is also its release notes on GitHub, CurseForge and Wago. API changes other addons' authors need
 go under an optional `### For addon authors` subsection after a version's player bullets.
 
+## [1.0.1] - 2027-01-02
+
+### Added
+
+- **Patch notes in Addon Gazette.** With Addon Gazette installed, Ledger Forever's release notes show in game after each update. Without it nothing changes.
+
+### Changed
+
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
+### Fixed
+
+- The Defaults button in Ledger Forever settings now restores both order tracking and toasts.
+- Stopping order tracking now hides the entire Ledger section, including its heading. Tracking orders again brings it back.
+
 ## [1.0.0] - 2026-12-17
 
 <!-- discord-image: docs/screenshots/book.png -->
