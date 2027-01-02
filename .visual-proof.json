@@ -1,34 +1,78 @@
 {
-  "input_digest": "8a17f17c7b316b1dffb418e0bbaa3a00348fbd3a1be88413e92e202141fa6bf2",
-  "runtime_sha256": "8a17f17c7b316b1dffb418e0bbaa3a00348fbd3a1be88413e92e202141fa6bf2",
-  "candidate": "4f76e2445807bf4f42c4394f79f5e208873da08b1f67c4f28ec8784f65d0cf1b",
-  "client_build": "1.60.1.71542 (Interface 16001)",
+  "input_digest": "472cef9d62bf2e9eacbc8f741c675e07d6e8f5b11b6704a1024c7e9bd0bd319b",
+  "runtime_sha256": "472cef9d62bf2e9eacbc8f741c675e07d6e8f5b11b6704a1024c7e9bd0bd319b",
+  "candidate": "7cc1b7d0b0272b09e057ea6c961ac22dfd1f22b74d7b2db7b3bb9c31e8c6a9ab",
+  "client_build": "1.60.1.71619 (Interface 16001)",
   "tested_artifact": "source-tree",
-  "source_commit": "a2149a958c889cce71e7019c1c5e6afc5cb0050d",
+  "source_commit": "9012c8c5454d3fe321681eb83bda5b752ea757be",
   "flows": [
     {
-      "name": "tracker",
+      "name": "attached-before",
       "steps": [
-        "sha256:204133cb0c65fcf1f8c2a15c66c308dd2a2531a6eaeba18f8d8452084da32658 lg-tracker.lua"
+        "sha256:15c913d07439688ca3455821b1275c370f52e78ccf4ccfd2164b032cc1d403fc attached-before.lua"
       ],
       "result": "pass"
     },
     {
-      "name": "book",
+      "name": "attached-after",
       "steps": [
-        "sha256:22c6b773267f2bb09383b0b012c43a4005639d605328095e7396f29c8e198f52 lg-book.lua"
+        "sha256:355b22035dba994909373d4eace1a42cfe2a048531c87602f2280205ad3c67dc attached-after.lua"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "detached-before",
+      "steps": [
+        "sha256:b731290dda99f8f5b1982208d5949496d92f52b6235d32fc17b3cd37f431f428 detached-before.lua"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "detached-after",
+      "steps": [
+        "sha256:a266169f8d7757d1582cd7e817c53016e178f7bffc083bc59cd1f27bb5d2697e detached-after.lua"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "hide-menu",
+      "steps": [
+        "sha256:8183b2682526a649fa9a623286d97084d0776044d59fc8f5ac02f19fc0f2d343 hide-menu.lua"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "settings",
+      "steps": [
+        "sha256:c6dcdc114c117f3da816999d185e8fb6a23ecc67214c65145125e868ababe759 settings.lua"
       ],
       "result": "pass"
     }
   ],
   "images": [
     {
-      "url": "https://gist.githubusercontent.com/cjber/c845b79e8515591e40adfea3eb6af623/raw/61283eacb7f0dd1c0e4c5e93252a302bf2eb4f56/1-tracker.png",
-      "sha256": "7b043bf9f53b5de8a29a9383038c68c34ad3a38a9540995364e7ac1feac304fe"
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/1-attached-before.png",
+      "sha256": "064cb9ef97c31c4525189b6906642c999492284a9a0d5ea44e1bc54105478ccb"
     },
     {
-      "url": "https://gist.githubusercontent.com/cjber/c845b79e8515591e40adfea3eb6af623/raw/61283eacb7f0dd1c0e4c5e93252a302bf2eb4f56/2-book.png",
-      "sha256": "0d7641eaa88cb7e54999abbbac583a43a700f0005b6af17ba1d25c806bfb8f64"
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/2-attached-after.png",
+      "sha256": "a160db2bc29d2e87cc293f56178faabc2922fe84b60035ab86a9c4cf6bd7154d"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/3-detached-before.png",
+      "sha256": "5c817fe8a92d6fd8ef1f7184ae169fb6b86ae06309a9219405bc66daedc8504d"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/4-detached-after.png",
+      "sha256": "7aafd69e162fbb05281c02116fb3d0ad744a19678c42ae10af57d8bdc0270a63"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/5-hide-menu.png",
+      "sha256": "07d2ab0468d9d4413caa7ca5c4707ee468e4b1d9e2d6fe73101310bf1130a2fc"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/cjber/caab22f8ca304a24d97a04b1f5490b5e/raw/d67f87cfe2c8d374a9c7879b8a5520793971efbc/6-settings.png",
+      "sha256": "638d5db410b1126c96f59b1c3aad5bf0c20f483947b4ac7094fc2d6523994f5b"
     }
   ]
 }
