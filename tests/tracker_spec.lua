@@ -46,23 +46,26 @@ _G.ForeverCore = {
 	},
 }
 
-local ns = Env.namespace()
+local ns = Env.load(Env.namespace(), { "Core/State.lua" })
+local db = ns.State.Migrate(nil)
 local rows = {}
 local subscribers = {}
 ns.Ledger = {
 	OrderRows = function()
 		return rows
 	end,
-	DB = function() end,
+	DB = function()
+		return db
+	end,
 	Subscribe = function(fn)
 		subscribers[#subscribers + 1] = fn
 	end,
 }
-ns.State = {
-	Setting = function()
-		return true
+local bookRefreshes = 0
+ns.Book = {
+	Refresh = function()
+		bookRefreshes = bookRefreshes + 1
 	end,
-	SetSetting = function() end,
 }
 local deferred
 ns.OnFilesLoaded = function(fn)
@@ -109,6 +112,15 @@ blocks = ns.Tracker.Build()
 check(#blocks == 1 and #blocks[1].rows == 0, "all done collapses to one line")
 ns.Tracker.Refresh()
 check(created.dirty == 3, "collapsing lays out")
+created.dirtyFlag = false
+created.opts.show.set(false)
+check(#created.blocks == 0 and created:IsDirty(), "Hide removes even the heading and queues layout")
+check(not created.opts.show.get() and #ns.Tracker.Build() == 0, "orders stay hidden on rebuild")
+check(bookRefreshes == 1, "Hide refreshes the book's tracking button")
+created.dirtyFlag = false
+created.opts.show.set(true)
+check(#created.blocks == 1 and created:IsDirty(), "tracking again restores the heading and queues layout")
+
 rows = {}
 check(#ns.Tracker.Build() == 0, "no orders, no lines")
 

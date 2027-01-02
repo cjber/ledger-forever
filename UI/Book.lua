@@ -143,10 +143,7 @@ local function BuildBottom(parent, width)
 	track:SetPoint("RIGHT", -12, 0)
 	track:SetText(L["Track orders"])
 	track:SetScript("OnClick", function()
-		local on = not ns.State.Setting(ns.Ledger.DB(), "tracker")
-		ns.State.SetSetting(ns.Ledger.DB(), "tracker", on)
-		ns.Tracker.Refresh()
-		Book.Refresh()
+		ns.Tracker.SetShown(not ns.State.Setting(ns.Ledger.DB(), "tracker"))
 	end)
 	parts.track = track
 end

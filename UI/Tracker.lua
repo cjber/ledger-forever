@@ -44,8 +44,11 @@ function Mixin:OnBlockHeaderClick(block, button)
 	return ForeverCore.TrackerHost.HandleBlockHeaderClick(self, block, button)
 end
 
----@return table[] blocks the section's text: none when no orders are issued
+---@return table[] blocks the section's text: none when tracking is off or no orders are issued
 function Tracker.Build()
+	if not ns.State.Setting(ns.Ledger.DB(), "tracker") then
+		return {}
+	end
 	local rows = ns.Ledger.OrderRows()
 	if #rows == 0 then
 		return {}
@@ -103,6 +106,13 @@ function Tracker.Refresh()
 	end
 end
 
+---@param shown boolean
+function Tracker.SetShown(shown)
+	ns.State.SetSetting(ns.Ledger.DB(), "tracker", shown)
+	Tracker.Refresh()
+	ns.Book.Refresh()
+end
+
 ns.OnFilesLoaded(function()
 	module = Section.Create("LedgerForeverObjectiveTracker", Mixin, {
 		order = ORDER,
@@ -122,9 +132,7 @@ ns.OnFilesLoaded(function()
 			get = function()
 				return ns.State.Setting(ns.Ledger.DB(), "tracker")
 			end,
-			set = function(shown)
-				ns.State.SetSetting(ns.Ledger.DB(), "tracker", shown)
-			end,
+			set = Tracker.SetShown,
 			where = L["Settings > Ledger Forever, or the Track orders button in the book"],
 			safeCall = ns.core.SafeCall,
 		},

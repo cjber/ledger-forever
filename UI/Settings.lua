@@ -23,10 +23,7 @@ local function Build(panel, page)
 	end, L["An order completed and a new rank show an achievement toast. Click it to open the book."])
 	page.AddCheck(panel, L["Track orders"], function()
 		return ns.State.Setting(ns.Ledger.DB(), "tracker")
-	end, function(checked)
-		ns.State.SetSetting(ns.Ledger.DB(), "tracker", checked)
-		ns.Tracker.Refresh()
-	end, L["Today's orders in the objective tracker."])
+	end, ns.Tracker.SetShown, L["Today's orders in the objective tracker."])
 	if page.AddTrackerAttach then
 		page.AddTrackerAttach(panel)
 	end
