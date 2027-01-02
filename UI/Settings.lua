@@ -28,9 +28,20 @@ local function Build(panel, page)
 		L["An order completed and a new rank show an achievement toast. Click it to open the book."],
 		ns.State.Setting(nil, "toasts")
 	)
-	page.AddCheck(panel, L["Track orders"], function()
+	local function TrackingOrders()
 		return ns.State.Setting(ns.Ledger.DB(), "tracker")
-	end, ns.Tracker.SetShown, L["Today's orders in the objective tracker."], ns.State.Setting(nil, "tracker"))
+	end
+	local track = page.AddCheck(
+		panel,
+		L["Track orders"],
+		TrackingOrders,
+		ns.Tracker.SetShown,
+		L["Today's orders in the objective tracker."],
+		ns.State.Setting(nil, "tracker")
+	)
+	track:HookScript("OnShow", function(self)
+		self:SetChecked(TrackingOrders())
+	end)
 	if page.AddTrackerAttach then
 		page.AddTrackerAttach(panel)
 	end

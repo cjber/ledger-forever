@@ -123,7 +123,14 @@ check(#created.blocks == 1 and created:IsDirty(), "tracking again restores the h
 
 -- Use ForeverCore's checkboxes and Defaults button with a plain panel in place of the game settings canvas.
 local core = dofile("tests/forever_core.lua").load({ "UI/SettingsPage.lua" }, {}, _G)
-_G.CreateFrame = Env.widget
+_G.CreateFrame = function(kind)
+	local widget = Env.widget(kind)
+	widget.HookScript = widget.SetScript
+	function widget:SetChecked(value)
+		self.checked = value
+	end
+	return widget
+end
 _G.ForeverCore.SettingsPage = {
 	Register = function(_, build)
 		local panel = {}
@@ -142,6 +149,14 @@ defaults.scripts.OnClick()
 check(ns.State.Setting(db, "toasts"), "Defaults restores toasts")
 check(created.opts.show.get(), "Defaults restores order tracking")
 check(#created.blocks == 1 and created:IsDirty(), "Defaults brings the tracker section back")
+
+local track = ns.Settings.panel.settingsRows[2].widget
+created.opts.show.set(false)
+if track.scripts.OnShow then
+	track.scripts.OnShow(track)
+end
+check(track.checked == false, "opening settings after Hide clears the Track orders checkbox")
+created.opts.show.set(true)
 
 rows = {}
 check(#ns.Tracker.Build() == 0, "no orders, no lines")
